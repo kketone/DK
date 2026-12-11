@@ -257,7 +257,7 @@ body {
 /* Names Placed in the Sky Between Garlands & Temple */
 .hero-titles {
   position: absolute;
-  top: 250px;
+  top: 150px;
   left: 0;
   right: 0;
   z-index: 5;
