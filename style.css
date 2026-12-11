@@ -280,6 +280,7 @@ body {
   position: relative;
 }
 
+
 .art-divider::after,
 .image-fade-wrapper::after {
   content: "";
@@ -287,8 +288,19 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 55px;
+  height: 65px;
   background: linear-gradient(to bottom, transparent, var(--bg-cream));
+  pointer-events: none;
+  z-index: 2;
+}
+.art-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50;
+  height: 60px;
+  background: linear-gradient(to top, transparent, var(--bg-cream));
   pointer-events: none;
   z-index: 2;
 }
@@ -319,6 +331,15 @@ section {
 
 .art-divider {
   padding: 0;
+  margin-top: -120px;   /* pulls the peacock image up, closing the gap */
+  position: relative;
+  z-index: 1;          /* stays behind the arch card */
+}
+
+.blessings-section {
+  padding-bottom: 0;   /* removes the extra space under the arch card */
+  position: relative;
+  z-index: 6;          /* keeps the card above the divider image */
 }
 
 .arch-card {
