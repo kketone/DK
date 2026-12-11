@@ -1,0 +1,568 @@
+:root {
+  --bg-cream: #FAF3E8;
+  --gold-primary: #A66E2E;
+  --brown-deep: #6B3E16;
+  --terracotta: #8C3B19;
+  --border-gold: #DFC39D;
+  --white-card: #FFFDF9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #EFE5D6;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--brown-deep);
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+/* Mobile-First Centered Canvas */
+.invite-container {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--bg-cream);
+  box-shadow: 0 10px 40px rgba(74, 44, 17, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating Particles Layer */
+#particles-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Typography */
+.script-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.1rem;
+  color: #8C5319;
+  font-weight: 400;
+  line-height: 0.95;
+  text-shadow:
+    0 0 12px rgba(255, 250, 240, 0.98),
+    0 2px 6px rgba(255, 248, 235, 0.95);
+}
+
+.script-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  color: var(--gold-primary);
+  font-weight: 400;
+  margin: 8px 0;
+}
+
+.weds-text, .and-text, .italic-sub, .italic-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #8C5319;
+  line-height: 1;
+}
+
+.weds-text {
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(255, 250, 240, 0.95);
+}
+
+.serif-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--brown-deep);
+}
+
+.small-sub {
+  font-size: 0.82rem;
+  color: #7D5A3C;
+  margin-top: 4px;
+}
+
+.micro-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--gold-primary);
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  text-align: center;
+  padding: 0;
+}
+
+/* Swinging Bells: Left & Mirrored Right */
+.bells-overlay {
+  position: absolute;
+  top: 22px;
+  width: 118px;
+  pointer-events: none;
+  z-index: 4;
+  transform-origin: top center;
+}
+
+.bells-left {
+  left: 34px;
+  animation: bellSwingLeft 2.4s ease-in-out infinite;
+}
+
+.bells-right {
+  right: 34px;
+  animation: bellSwingRight 2.4s ease-in-out infinite;
+}
+
+@keyframes bellSwingLeft {
+  0%, 100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes bellSwingRight {
+  0%, 100% {
+    transform: scaleX(-1) rotate(-3.5deg);
+  }
+  50% {
+    transform: scaleX(-1) rotate(3.5deg);
+  }
+}
+
+/* Small Flying Birds in the Sky near the Palace */
+.sky-birds {
+  position: absolute;
+  top: 195px;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  pointer-events: none;
+  z-index: 3;
+  color: rgba(122, 78, 36, 0.78);
+}
+
+.bird {
+  position: absolute;
+  animation: birdGlidePalace linear infinite;
+}
+
+.bird-1 {
+  top: 14px;
+  left: 160px;
+  animation-duration: 14s;
+  animation-delay: 0s;
+}
+
+.bird-2 {
+  top: 32px;
+  left: 185px;
+  animation-duration: 16s;
+  animation-delay: -5s;
+}
+
+.bird-3 {
+  top: 48px;
+  left: 145px;
+  animation-duration: 18s;
+  animation-delay: -9s;
+}
+
+@keyframes birdGlidePalace {
+  0% {
+    transform: translateX(-40px) translateY(6px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(95px) translateY(-10px);
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(230px) translateY(2px);
+    opacity: 0;
+  }
+}
+
+/* Names Placed in the Sky Between Garlands & Temple */
+.hero-titles {
+  position: absolute;
+  top: 108px;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.full-art {
+  width: 100%;
+  display: block;
+}
+
+/* Seamless Bottom Image Edge Blending */
+.art-divider,
+.image-fade-wrapper {
+  position: relative;
+}
+
+.art-divider::after,
+.image-fade-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 55px;
+  background: linear-gradient(to bottom, transparent, var(--bg-cream));
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Parallax & Overlap Depth */
+.parallax-layer {
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+
+.overlap-up {
+  position: relative;
+  z-index: 5;
+  margin-top: -28px;
+}
+
+/* Overlap Blessings Section onto the Extended Path */
+.path-overlap {
+  margin-top: -195px;
+  padding-top: 0;
+}
+
+/* Sections & Arch Cards */
+section {
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.art-divider {
+  padding: 0;
+}
+
+.arch-card {
+  background: var(--white-card);
+  border: 1.5px solid var(--border-gold);
+  border-radius: 200px 200px 24px 24px;
+  padding: 45px 24px 32px;
+  box-shadow: 0 10px 28px rgba(107, 62, 22, 0.14);
+}
+
+.sanskrit-header {
+  font-weight: 600;
+  color: var(--terracotta);
+  margin-bottom: 12px;
+}
+
+.ganesha-icon {
+  width: 64px;
+  margin: 8px auto 14px;
+}
+
+.shloka {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--brown-deep);
+  margin-bottom: 22px;
+}
+
+.intro-line {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.parents {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #5C3A1E;
+}
+
+/* Countdown Grid */
+.timer-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.time-box {
+  background: var(--white-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 12px 10px;
+  min-width: 68px;
+}
+
+.time-box span {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--brown-deep);
+}
+
+.time-box label {
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  color: var(--gold-primary);
+}
+
+/* Good to Know Columns */
+.info-columns {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  margin-top: 20px;
+  gap: 12px;
+}
+
+.info-col {
+  flex: 1;
+}
+
+.divider-line {
+  width: 1px;
+  background-color: var(--border-gold);
+}
+
+.icon-circle {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  background: var(--white-card);
+}
+
+.bold-detail {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--terracotta);
+  text-decoration: underline;
+}
+
+/* Ornate Venue Card */
+.mandap-card img {
+  width: 100%;
+  border-radius: 16px;
+  margin: 16px 0 0;
+  display: block;
+}
+
+.ornate-venue-card {
+  background: linear-gradient(145deg, #7A3214, #59210B);
+  color: #FFF6E8;
+  border: 3px solid #D4A359;
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: left;
+  box-shadow: 0 10px 25px rgba(89, 33, 11, 0.25);
+}
+
+.event-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  text-align: center;
+  color: #F3D19E;
+}
+
+.event-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.6rem;
+  text-align: center;
+  color: #FFD993;
+  margin-bottom: 16px;
+}
+
+.event-row {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(212, 163, 89, 0.3);
+  font-size: 0.85rem;
+}
+
+.event-row span {
+  min-width: 55px;
+  font-size: 0.72rem;
+  color: #F3D19E;
+  letter-spacing: 1px;
+}
+
+.venue-sub {
+  font-size: 0.76rem;
+  color: #EBD2AE;
+  margin-top: 2px;
+}
+
+.venue-btn {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid #D4A359;
+  border-radius: 8px;
+  color: #FFD993;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* RSVP Form */
+#rsvp-form {
+  text-align: left;
+  margin-top: 20px;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin: 14px 0 6px;
+}
+
+input[type="text"], input[type="tel"], textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-gold);
+  border-radius: 10px;
+  background: var(--bg-cream);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.attendance-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.radio-card input {
+  display: none;
+}
+
+.radio-card .card-content {
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 10px 6px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--bg-cream);
+  transition: 0.2s;
+}
+
+.radio-card input:checked + .card-content {
+  border: 2px solid var(--terracotta);
+  background: #F7E8D4;
+}
+
+.radio-card .emoji { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+.radio-card strong { display: block; font-size: 0.72rem; line-height: 1.2; }
+.radio-card small { font-size: 0.65rem; color: #7D5A3C; }
+
+.primary-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  background: var(--terracotta);
+  color: #FFF;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+/* Share Buttons & Hashtag */
+.wax-seal { width: 72px; margin-bottom: 10px; }
+.hashtag-title { font-family: 'Great Vibes', cursive; font-size: 2.4rem; color: var(--terracotta); }
+
+.outline-btn, .share-grid button {
+  background: var(--white-card);
+  border: 1px solid var(--border-gold);
+  color: var(--brown-deep);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.share-grid {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Floating Butterflies Animation */
+.butterfly {
+  position: fixed;
+  font-size: 16px;
+  pointer-events: none;
+  z-index: 20;
+  animation: flutter linear infinite;
+  opacity: 0.75;
+}
+
+@keyframes flutter {
+  0% { transform: translateY(105vh) translateX(0) rotate(0deg); }
+  50% { transform: translateY(50vh) translateX(25px) rotate(15deg); }
+  100% { transform: translateY(-10vh) translateX(-15px) rotate(-10deg); }
+}
+
+/* Scroll Fade-in */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mt-20 { margin-top: 20px; }
+.mt-30 { margin-top: 30px; }
+.mt-40 { margin-top: 40px; }
